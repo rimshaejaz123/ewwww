@@ -1,0 +1,18 @@
+Open PowerShell and start PostgreSQL:
+cd C:\Users\rimsh\OneDrive\Documents\NetGuard-AI
+
+docker compose -f database\docker-compose.yml up -d
+
+
+Open a second terminal and start FastAPI:
+cd C:\Users\rimsh\OneDrive\Documents\NetGuard-AI\backend
+
+$env:CUDA_VISIBLE_DEVICES = "-1"
+$env:TF_CPP_MIN_LOG_LEVEL = "2"
+
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
+
+Open a third terminal and start the frontend:
+cd C:\Users\rimsh\OneDrive\Documents\NetGuard-AI\frontend
+
+pnpm start -H 127.0.0.1 -p 3000
